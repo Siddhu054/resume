@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siddhartha Balla – Resume and Cover Letter</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#555;--line:#d8d8d8;--accent:#8a5a3b}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--muted:#aaa;--line:#333;--accent:#d9a77f}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 18px 60px}
+nav{display:flex;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:24px;position:sticky;top:0;background:var(--bg)}
+nav a{color:var(--accent);text-decoration:none;font-weight:600}
+h1{margin:0;font-size:28px}
+h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:4px;margin:26px 0 10px;color:var(--accent)}
+h3{font-size:16px;margin:16px 0 2px}
+.sub{color:var(--muted);margin:2px 0}
+.meta{color:var(--muted);font-size:14px}
+ul{margin:6px 0 6px 20px;padding:0}li{margin:4px 0}
+section{margin-bottom:56px}
+p{margin:0 0 12px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#resume">Resume</a><a href="#cover-letter">Cover letter</a></nav>
+
+<section id="resume">
+<h1>Siddhartha Balla</h1>
+<p class="sub">AI Engineer | LLM, RAG and Agentic AI Systems</p>
+<p class="meta">Chennai, India | Contact details available on request</p>
+
+<h2>Professional summary</h2>
+<p>Computer Science and Engineering (AI &amp; ML) graduate (2025) and AI Engineer Intern with hands-on experience building document-parsing pipelines and FastAPI and React applications at HBT. Built production-style LLM systems: RAG and GraphRAG with evaluation, agent security with MCP, and LLMOps covering monitoring, evals-as-code and cost optimization. Strong backend and testing habits (pytest, Docker, Git) and earlier ERP support experience (SAP SD) handling tickets within SLA norms.</p>
+
+<h2>Technical skills</h2>
+<ul>
+<li><b>Programming:</b> Python, TypeScript, JavaScript, SQL, C++</li>
+<li><b>LLM and AI:</b> LLMs, RAG, GraphRAG, MCP, AI Agents, LangChain, LangGraph, Prompt Engineering, Embeddings, NLP</li>
+<li><b>LLM evaluation and security:</b> RAGAS, LLM-as-a-Judge, LLMOps, Prompt-Injection Defense, PII Protection</li>
+<li><b>Backend and web:</b> FastAPI, REST APIs, Pydantic, WebSockets, React</li>
+<li><b>Databases:</b> Qdrant (Vector DB), PostgreSQL, Redis, ArcadeDB, MongoDB, MySQL</li>
+<li><b>Document processing:</b> Docling, PyMuPDF, OCR</li>
+<li><b>Libraries:</b> Hugging Face, scikit-learn, Pandas, NumPy</li>
+<li><b>DevOps and testing:</b> Docker, Git, GitLab, GitHub Actions, CI/CD, pytest</li>
+</ul>
+
+<h2>Projects</h2>
+<h3>TenderGraph: GraphRAG for multi-hop question answering over tender documents</h3>
+<p class="meta">Python, FastAPI, Docling, Qdrant, ArcadeDB, LangGraph, bge-m3, cross-encoder reranker, RAGAS, React, Docker</p>
+<ul>
+<li>Built a GraphRAG system over public tender documents that answers questions needing several connected clauses, such as penalties, definitions and annexes, with page-level citations.</li>
+<li>Constructed a clause-level knowledge graph from parsed documents using regex cross-reference detection and validated LLM entity extraction, stored in ArcadeDB with source provenance.</li>
+<li>Implemented four retrieval modes (vector, hybrid with RRF, hybrid + rerank, graph-expanded) in a LangGraph pipeline with citation checks and abstention on unanswerable questions.</li>
+<li>Created a human-verified multi-hop benchmark with recall@k, evidence completeness and a judge calibrated against human labels to measure where graph retrieval helps over vector-only RAG.</li>
+</ul>
+
+<h3>AgentShield: security gateway for MCP tool-using agents</h3>
+<p class="meta">Python, MCP SDK, FastAPI, LangGraph, Presidio, Hugging Face classifier, SQLite, React, Docker</p>
+<ul>
+<li>Built four MCP servers (tasks, customer database, documents, simulated outbox) and a gateway proxy through which an LLM agent accesses all tools, with role-based permissions and argument validation.</li>
+<li>Implemented layered prompt-injection detection (rules, classifier, LLM judge) on user input, tool results and tool descriptions, plus tool-description pinning against poisoning and rug-pull changes.</li>
+<li>Added reversible PII tokenization, taint tracking that blocks data exfiltration after untrusted content is read, an approval workflow bound to argument hashes, and a hash-chained audit log.</li>
+<li>Designed a red-team benchmark of 80+ scenarios comparing attack success rate, task success and latency with and without the gateway.</li>
+</ul>
+
+<h3>LLMLens: LLMOps platform for monitoring, evaluation and cost optimization</h3>
+<p class="meta">Python, FastAPI, OpenTelemetry, PostgreSQL, Redis, RAGAS, MLflow, GitHub Actions, React, Docker</p>
+<ul>
+<li>Built an OpenAI-compatible LLM gateway with model routing (rules, learned router, cascade), exact and semantic caching, fallbacks, budgets and rate limits.</li>
+<li>Implemented OpenTelemetry tracing and dashboards for tokens, cost, latency (p50/p95, time to first token), errors and cache hit rate across multiple apps and prompt versions.</li>
+<li>Developed evals-as-code with RAGAS and a calibrated LLM-as-a-judge, plus a CI gate on pull requests that uses bootstrap confidence intervals and record/replay for deterministic runs.</li>
+<li>Added online evaluation, regression and drift detection, and failing-query clustering, benchmarked with fault injection and a cost-versus-quality comparison.</li>
+</ul>
+
+<h2>Experience</h2>
+<h3>AI Engineer Intern | HBT, Chennai</h3>
+<p class="meta">Aug 2026 – Present</p>
+<p><b>Ingestion &amp; parsing</b> <span class="meta">(Python, FastAPI, Docling, PyMuPDF, React, ArcadeDB, SeaweedFS, pytest)</span></p>
+<ul>
+<li>Built a pipeline that converts PDF, Office and scanned tender documents into structured data in ArcadeDB, with FastAPI ingestion and review endpoints, a React batch-upload interface and SeaweedFS file storage.</li>
+<li>Built a per-page confidence check that routes weak pages to an alternate parser, a vision-language model or human review.</li>
+<li>Implemented table, figure-legend and heading fixes; on one 115-page manual, low-confidence pages fell from 39 to 14.</li>
+<li>Built malware scanning, prompt-injection screening and hidden-text detection into the ingestion pipeline.</li>
+</ul>
+<p><b>Project Tracker</b> <span class="meta">(Python, FastAPI, TypeScript, React, ArcadeDB, WebSockets, pytest)</span></p>
+<ul>
+<li>Built a dashboard that brings task status, schedules and dependencies from separate code repositories into one place, with a FastAPI backend and Git hook that sync Markdown status files after each commit and live React updates over WebSockets.</li>
+<li>Added calendar and Gantt views, task assignment, discussion threads and view/edit access through the company sign-in portal.</li>
+</ul>
+<p><b>Applog: shared logging library</b> <span class="meta">(Python, FastAPI, React, ArcadeDB, pytest, GitLab)</span></p>
+<ul>
+<li>Built a reusable logging library with non-blocking batched writes, local fallback during database outages and secret masking, plus FastAPI endpoints and a React panel to search, live-tail and export logs with per-application access keys.</li>
+<li>Reduced database call time from about 0.8 s to 0.35 s by reusing HTTP connections; backed by 113 passing tests.</li>
+</ul>
+
+<h3>Associate SAP SD Consultant (Intern) | Client: GMMCO (CK Birla Group)</h3>
+<p class="meta">Sep 2025 – May 2026</p>
+<ul>
+<li>Supported client users with daily SAP SD issues and module enhancements.</li>
+<li>Handled priority configuration tickets within customer SLA norms and documented solutions where possible.</li>
+</ul>
+
+<h2>Education</h2>
+<ul>
+<li><b>Chandigarh University</b>, 2025 – Bachelor's degree, Computer Science and Engineering (AI &amp; ML), 76%</li>
+<li><b>Sasi New Gen Junior College</b>, 2021 – Class 12 (MPC), 95%</li>
+<li><b>Dr KKR's Gowtham School</b>, 2019 – Class 10, 85%</li>
+</ul>
+
+<h2>Certifications</h2>
+<ul>
+<li>Databases and SQL for Data Science with Python – Coursera</li>
+<li>Natural Language Processing on Google Cloud – Coursera</li>
+</ul>
+</section>
+
+<section id="cover-letter">
+<h1>Cover letter</h1>
+<p class="meta">Siddhartha Balla | Chennai, India</p>
+<p class="meta">19 December 2026</p>
+<p>Hiring Team<br>JPMorgan Chase – Commercial &amp; Investment Bank<br>Bengaluru</p>
+<p><b>Subject: Application for Applied AI ML Associate Senior (Job ID 210806206)</b></p>
+<p>Dear Hiring Team,</p>
+<p>I am applying for the Applied AI ML Associate Senior role. I am an AI engineer who builds agent-based and retrieval-augmented systems and tests them with measurable evaluations, which is the work this role describes. I would like to do that work in a regulated environment where reliability and control matter.</p>
+<p>At HBT, I work on a pipeline that turns PDF, Office and scanned tender documents into structured data. It includes a per-page confidence check that sends weak pages to another parser, a vision-language model or human review. On one 115-page manual, this cut low-confidence pages from 39 to 14. I also added malware scanning, prompt-injection screening and hidden-text detection to the pipeline, and I built a shared logging library with 113 passing tests.</p>
+<p>Three personal projects match the responsibilities in your posting:</p>
+<ul>
+<li><b>TenderGraph:</b> a GraphRAG system built with LangGraph that answers multi-clause questions over tender documents, with page-level citations and abstention when a question cannot be answered. I built a human-verified benchmark with recall@k and a judge calibrated against human labels to measure where graph retrieval beats vector-only RAG.</li>
+<li><b>AgentShield:</b> a security gateway for agents that use MCP tools, with role-based permissions, layered prompt-injection detection, PII tokenization, approval workflows and a hash-chained audit log. I tested it against more than 80 red-team scenarios.</li>
+<li><b>LLMLens:</b> an LLMOps platform with model routing, caching, OpenTelemetry tracing for cost, latency and errors, and evaluations as code using RAGAS, with a CI gate and drift detection.</li>
+</ul>
+<p>These projects gave me practice in defining metrics, running experiments, adding human-in-the-loop controls and building tools that connect models to data. I am still building depth in classical machine learning, deep learning frameworks and cloud ML services such as AWS, and I am keen to learn them on a team that ships production systems.</p>
+<p>Thank you for your time. I would welcome the chance to discuss how I can contribute.</p>
+<p>Sincerely,<br><b>Siddhartha Balla</b></p>
+</section>
+</main>
+</body>
+</html>
